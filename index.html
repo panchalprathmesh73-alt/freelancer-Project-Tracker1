@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Freelancer Project Tracker</title>
+
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>    
+       <section class="main-section py-5">
+        <div class="container">
+
+
+            <div class="text-center mb-5">
+                <h2 class="font-weight-bold">Freelancer Dashboard</h2>
+                <p class="text-muted">
+                    Manage your clients and projects easily.
+                </p>
+            </div>
+
+            
+            <div class="row mb-4">
+
+                <div class="col-md-4 mb-3">
+                    <div class="card text-white bg-primary shadow">
+                        <div class="card-body">
+                            <h5>Total Projects</h5>
+                            <h2 id="totalProjects">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card text-dark bg-warning shadow">
+                        <div class="card-body">
+                            <h5>Pending Projects</h5>
+                            <h2 id="pendingProjects">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <div class="card text-white bg-success shadow">
+                        <div class="card-body">
+                            <h5>Completed Projects</h5>
+                            <h2 id="completedProjects">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        
+            <div class="card shadow mb-5">
+
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0">Add New Project</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form id="projectForm">
+
+                        <div class="row">
+
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="clientName">Client Name</label>
+                                    <input type="text" id="clientName"
+                                        class="form-control"
+                                        placeholder="Enter client name"
+                                        required>
+                                </div>
+                            </div>
+
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="projectName">Project Name</label>
+                                    <input type="text" id="projectName"
+                                        class="form-control"
+                                        placeholder="Enter project name"
+                                        required>
+                                </div>
+                            </div>
+
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="budget">Budget (₹)</label>
+                                    <input type="number" id="budget"
+                                        class="form-control"
+                                        placeholder="Enter project budget"
+                                        min="1"
+                                        required>
+                                </div>
+                            </div>
+
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="deadline">Deadline</label>
+                                    <input type="date" id="deadline"
+                                        class="form-control"
+                                        required>
+                                </div>
+                            </div>
+
+                            
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="status">Project Status</label>
+                                    <select id="status"
+                                        class="form-control" required>
+                                        <option value="">Select Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Completed">Completed</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        
+                        <div>
+
+                            <button type="submit" id="submitBtn"
+                                class="btn btn-primary btn-block">
+                                Add Project
+                            </button>
+
+                            <button type="button" id="updateBtn"
+                                class="btn btn-success btn-block d-none">
+                                Update Project
+                            </button>
+
+                           
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="project-section">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="font-weight-bold">All Projects</h4>
+                    <span class="badge badge-primary p-2">
+                        
+                    </span>
+                </div>
+
+                <div class="row" id="projectContainer">
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="./assets/js/app.js"></script>
+
+</body>
+</html>
